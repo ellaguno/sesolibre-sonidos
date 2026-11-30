@@ -27,6 +27,41 @@ public class SonidosPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override public func load() {
         enPrincipal { _ in }
+        if ProcessInfo.processInfo.environment["SONIDOS_AUTOPRUEBA"] != nil {
+            autoprueba()
+        }
+    }
+
+    /// Solo para el flujo de CI (variable SONIDOS_AUTOPRUEBA): hace lo mismo que un usuario que
+    /// abre la app y toca un sonido con muestras, sin pasar por la web, y deja el resultado en
+    /// el registro. Sirve para cazar en el simulador un cierre al pulsar Play antes de que lo
+    /// encuentre un revisor.
+    private func autoprueba() {
+        let receta = """
+        {"version":1,"id":"autoprueba","sala":"propio","situacion":"propio",
+         "nombre":{"es":"Autoprueba","en":"Self-test"},"ciencia":{"es":"prueba","en":"test"},
+         "duracion_s":60,"fade_in_s":2,"fade_out_s":2,"espacio":{"rt60_s":4,"amortiguacion_hz":3000},
+         "capas":[{"tipo":"ambiente","ambiente":"hidrofono","nivel_db":-24},
+                  {"tipo":"colchon","modo":"menor","timbre":"cuerdas","nivel_db":-18,"voces":4,"reverb":0.5},
+                  {"tipo":"instrumento","instrumento":"arpa","modo":"menor","notas_por_minuto":20,"nivel_db":-20}]}
+        """
+        NSLog("SONIDOS_AUTOPRUEBA inicio")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            self?.enPrincipal { p in
+                let antes = p.alError
+                p.alError = { mensaje in
+                    NSLog("SONIDOS_AUTOPRUEBA_ERROR \(mensaje)")
+                    antes?(mensaje)
+                }
+                NSLog("SONIDOS_AUTOPRUEBA tocar")
+                p.tocar(receta: receta, recetaId: "autoprueba", titulo: "Autoprueba", subtitulo: "", duracionS: 0, volumenDb: 0)
+                NSLog("SONIDOS_AUTOPRUEBA tocar volvió; quiereSonar=\(p.quiereSonar)")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
+                    let pico = (p.espectro(32) ?? []).max() ?? 0
+                    NSLog("SONIDOS_AUTOPRUEBA_OK estado=\(p.estado) quiereSonar=\(p.quiereSonar) segundos=\(p.segundos()) pico=\(pico)")
+                }
+            }
+        }
     }
 
     /// Entrega el reproductor (lo crea la primera vez) en el hilo principal.

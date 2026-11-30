@@ -58,7 +58,45 @@ jobs:
         working-directory: app
         run: ./scripts/ios-app.sh ${{ inputs.simulador && 'sim' || '' }}
 
-      # Con «simulador» el job termina aquí: sirve para compilar el Swift sin secrets.
+      # Con «simulador» se compila sin firmar y se hace la autoprueba: la app arranca en un
+      # simulador de iPad y toca un sonido sola. Si se cierra, el job falla aquí.
+      - name: Autoprueba en el simulador (abrir y tocar un sonido)
+        if: ${{ inputs.simulador }}
+        run: |
+          APP=app/ios/build/Build/Products/Debug-iphonesimulator/App.app
+          DISP=$(xcrun simctl list devices available | grep -E "iPad" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          [ -n "$DISP" ] || DISP=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          xcrun simctl list devices available | grep "$DISP"
+          xcrun simctl boot "$DISP"
+          xcrun simctl bootstatus "$DISP" -b
+          xcrun simctl install "$DISP" "$APP"
+          LOG="$RUNNER_TEMP/sim.log"
+          xcrun simctl spawn "$DISP" log stream --level debug \
+            --predicate 'eventMessage CONTAINS "SONIDOS_AUTOPRUEBA" OR eventMessage CONTAINS "Sonidos:"' > "$LOG" 2>&1 &
+          sleep 3
+          SIMCTL_CHILD_SONIDOS_AUTOPRUEBA=1 xcrun simctl launch "$DISP" "$BUNDLE_ID"
+          sleep 30
+          echo "----- registro de la app -----"; grep -E "SONIDOS_AUTOPRUEBA|Sonidos:" "$LOG" | sed 's/^.*App\[[0-9:]*\] //' || true
+          echo "----- ¿sigue viva? -----"
+          VIVA=0; xcrun simctl spawn "$DISP" launchctl list | grep -q "$BUNDLE_ID" && VIVA=1; echo "viva=$VIVA"
+          echo "----- informes de cierre -----"
+          for f in ~/Library/Logs/DiagnosticReports/App-*.ips ~/Library/Logs/DiagnosticReports/App_*.crash; do
+            [ -e "$f" ] || continue
+            echo "== $f"; python3 - "$f" <<'PY' || head -60 "$f"
+          import json, sys
+          t = open(sys.argv[1]).read()
+          cuerpo = json.loads(t.split('\n', 1)[1])
+          print('excepción:', cuerpo.get('exception'))
+          print('motivo:', (cuerpo.get('lastExceptionBacktrace') and 'excepción de Objective-C') or '', cuerpo.get('asi'))
+          hilo = next((h for h in cuerpo.get('threads', []) if h.get('triggered')), {})
+          imgs = cuerpo.get('usedImages', [])
+          for m in (cuerpo.get('lastExceptionBacktrace') or hilo.get('frames', []))[:18]:
+              print('  ', imgs[m['imageIndex']].get('name', '?'), m.get('symbol', ''))
+          PY
+          done
+          grep -q "SONIDOS_AUTOPRUEBA_OK" "$LOG" || { echo "::error::la app no llegó al final de la autoprueba (¿se cerró al tocar?)"; exit 1; }
+          [ "$VIVA" = 1 ] || { echo "::error::la app ya no está viva tras la autoprueba"; exit 1; }
+
 
       - name: Firma, versión, privacidad e ícono
         if: ${{ !inputs.simulador }}
