@@ -78,7 +78,8 @@ jobs:
           sleep 30
           echo "----- registro de la app -----"; grep -E "SONIDOS_AUTOPRUEBA|Sonidos:" "$LOG" | sed 's/^.*App\[[0-9:]*\] //' || true
           echo "----- ¿sigue viva? -----"
-          VIVA=0; xcrun simctl spawn "$DISP" launchctl list | grep -q "$BUNDLE_ID" && VIVA=1; echo "viva=$VIVA"
+          # Los procesos del simulador son procesos de esta máquina: basta con buscarlo.
+          VIVA=0; pgrep -f "App.app/App" >/dev/null && VIVA=1; echo "viva=$VIVA"
           echo "----- informes de cierre -----"
           for f in ~/Library/Logs/DiagnosticReports/App-*.ips ~/Library/Logs/DiagnosticReports/App_*.crash; do
             [ -e "$f" ] || continue
@@ -94,6 +95,8 @@ jobs:
               print('  ', imgs[m['imageIndex']].get('name', '?'), m.get('symbol', ''))
           PY
           done
+          pkill -f "log stream" || true
+          xcrun simctl shutdown "$DISP" >/dev/null 2>&1 &
           grep -q "SONIDOS_AUTOPRUEBA_OK" "$LOG" || { echo "::error::la app no llegó al final de la autoprueba (¿se cerró al tocar?)"; exit 1; }
           [ "$VIVA" = 1 ] || { echo "::error::la app ya no está viva tras la autoprueba"; exit 1; }
 
