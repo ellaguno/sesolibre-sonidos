@@ -79,14 +79,20 @@ final class SonidosPlayer {
         self.titulo = titulo
         self.subtitulo = subtitulo
         estado = .cargando
-        quiereSonar = activarSesion() && arrancarMotor()
         pausadoPorInterrupcion = false
-        let h = Hilo(receta: receta, duracionS: duracionS, volumenDb: volumenDb, pausado: !quiereSonar)
+        let h = Hilo(receta: receta, duracionS: duracionS, volumenDb: volumenDb, pausado: false)
         h.alAvisar = { [weak self] hilo, aviso in
             DispatchQueue.main.async { self?.recibir(hilo, aviso) }
         }
+        // El nodo se conecta ANTES de arrancar el motor. Un AVAudioEngine sin nada conectado
+        // no tiene grafo, y arrancarlo lanza una excepción de Objective-C que Swift no puede
+        // atrapar: la app se cerraba al tocar el primer sonido (rechazo de App Review, 0.5.1).
         motor.attach(h.nodo)
         motor.connect(h.nodo, to: motor.mainMixerNode, format: Hilo.formato)
+        quiereSonar = activarSesion() && arrancarMotor()
+        if !quiereSonar {
+            h.pausar(true)
+        }
         vivos.append(h)
         hilo = h
         h.start()
@@ -202,6 +208,9 @@ final class SonidosPlayer {
         if motor.isRunning {
             return true
         }
+        // Pedir el mezclador principal crea el grafo mezclador → salida. Sin él, `prepare` y
+        // `start` lanzan una excepción que no se puede atrapar (ver `tocar`).
+        _ = motor.mainMixerNode
         motor.prepare()
         do {
             try motor.start()
