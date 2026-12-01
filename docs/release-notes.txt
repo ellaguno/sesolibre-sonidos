@@ -1,2 +1,2 @@
-es: Corregido un cierre de la app en iPhone y iPad al tocar un sonido. Además: código corto para compartir diseños, nota del colchón y volumen por parte en el diseñador, y «Usar como base» en cada sonido del catálogo.
-en: Fixed a crash on iPhone and iPad when playing a sound. Also: short codes to share designs, pad note and per-part volume in the designer, and “Use as a base” on every catalog sound.
+es: Ahora las copias hechas con «Usar como base» se pueden retocar capa por capa: volumen, frecuencia, timbre, instrumento, reverberación, y añadir o quitar capas.
+en: Copies made with “Use as a base” can now be edited layer by layer: volume, frequency, timbre, instrument, reverb, and adding or removing layers.

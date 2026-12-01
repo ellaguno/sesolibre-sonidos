@@ -18,6 +18,7 @@ import { Ficha } from './ui/Ficha';
 import { Laboratorio } from './ui/lab/Laboratorio';
 import { Luna, MarcaSala, Mas } from './ui/iconos';
 import { Reproductor } from './ui/Reproductor';
+import { Retocar } from './ui/Retocar';
 import { Tarjeta } from './ui/Tarjeta';
 
 function guardado(clave: string): string | null {
@@ -46,6 +47,8 @@ export default function App() {
   /** El diseñador abierto: un diseño nuevo o el id del que se edita. */
   const [disenando, setDisenando] = useState<{ diseno: Diseno; id?: string } | null>(null);
   const [nota, setNota] = useState<string | null>(null);
+  /** El editor de capas abierto sobre un diseño que no nació en el diseñador. */
+  const [retocando, setRetocando] = useState<Entrada | null>(null);
   const [enLaboratorio, setEnLaboratorio] = useState(false);
 
   const ponerDisenos = (lista: Entrada[]) => {
@@ -353,7 +356,12 @@ export default function App() {
                         setAbierta(null);
                       },
                     }
-                  : {}),
+                  : {
+                      alEditar: () => {
+                        setRetocando(abierta);
+                        setAbierta(null);
+                      },
+                    }),
               }
             : {
                 alCopiar: () => {
@@ -368,6 +376,20 @@ export default function App() {
 
       {ventanaCodigo && (
         <Codigo idioma={idioma} codigo={ventanaCodigo.codigo} alCerrar={() => setVentanaCodigo(null)} alImportar={(texto) => void importar(texto)} />
+      )}
+
+      {retocando && (
+        <Retocar
+          receta={retocando.receta}
+          idioma={idioma}
+          alCerrar={() => setRetocando(null)}
+          alGuardar={(r) => {
+            const entrada = entradaDe(r);
+            ponerDisenos(disenos.map((e) => (e.receta.id === r.id ? entrada : e)));
+            setRetocando(null);
+            setAbierta(entrada);
+          }}
+        />
       )}
 
       {disenando && (
