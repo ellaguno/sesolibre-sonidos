@@ -24,3 +24,4 @@ app/plugin/.swiftpm/
 # Builds de release para tiendas (firmados: no se versionan)
 app/*.aab
 app/*.mapping.txt
+app/sesonidos-*-debug.apk
