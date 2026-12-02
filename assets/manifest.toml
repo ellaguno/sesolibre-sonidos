@@ -153,6 +153,16 @@ notes = "New Zealand Bellbird (Anthornis melanura), Nueva Zelanda"
 modified = "recorte, paso alto, nivel, 48 kHz estéreo, Ogg Vorbis q4 (tools/curar.py). El crudo no se versiona."
 
 [[asset]]
+id = "salamander-grand-piano"
+path = "audio/instruments/piano/*.ogg"
+kind = "instrument"
+author = "Alexander Holm (remapeo: kinwie / sfzinstruments)"
+source = "https://github.com/sfzinstruments/SalamanderGrandPiano (original: https://archive.org/details/SalamanderGrandPianoV3)"
+license = "CC-BY-3.0"
+notes = "Yamaha C5. Una intensidad suave (4 de 16), 21 notas por terceras menores, Do2 a Do7."
+modified = "11,5 s por nota, nivel, fundido, 48 kHz estéreo, Ogg Vorbis q5 (tools/curar.py). El crudo no se versiona."
+
+[[asset]]
 id = "freesound-662489"
 path = "audio/instruments/singing_bowl/*.ogg"
 kind = "instrument"

@@ -16,6 +16,32 @@
     "93": "instruments/harp/93.ogg"
    }
   },
+  "piano": {
+   "sostenido": false,
+   "notas": {
+    "36": "instruments/piano/36.ogg",
+    "39": "instruments/piano/39.ogg",
+    "42": "instruments/piano/42.ogg",
+    "45": "instruments/piano/45.ogg",
+    "48": "instruments/piano/48.ogg",
+    "51": "instruments/piano/51.ogg",
+    "54": "instruments/piano/54.ogg",
+    "57": "instruments/piano/57.ogg",
+    "60": "instruments/piano/60.ogg",
+    "63": "instruments/piano/63.ogg",
+    "66": "instruments/piano/66.ogg",
+    "69": "instruments/piano/69.ogg",
+    "72": "instruments/piano/72.ogg",
+    "75": "instruments/piano/75.ogg",
+    "78": "instruments/piano/78.ogg",
+    "81": "instruments/piano/81.ogg",
+    "84": "instruments/piano/84.ogg",
+    "87": "instruments/piano/87.ogg",
+    "90": "instruments/piano/90.ogg",
+    "93": "instruments/piano/93.ogg",
+    "96": "instruments/piano/96.ogg"
+   }
+  },
   "vibrafono": {
    "sostenido": false,
    "notas": {

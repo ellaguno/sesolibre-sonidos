@@ -23,6 +23,7 @@ def notas(carpeta, desde=0, hasta=127):
 # sostenido = la nota se mantiene (cuerdas, flauta); si no, se pulsa y decae (arpa, vibráfono).
 instrumentos = {
     "arpa": {"sostenido": False, "notas": notas("harp")},
+    "piano": {"sostenido": False, "notas": notas("piano")},
     "vibrafono": {"sostenido": False, "notas": notas("vibes")},
     "marimba": {"sostenido": False, "notas": notas("marimba")},
     "armonicos": {"sostenido": True, "notas": notas("violin_harm")},

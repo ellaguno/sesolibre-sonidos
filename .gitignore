@@ -26,3 +26,4 @@ app/*.aab
 app/*.mapping.txt
 app/sesonidos-*-debug.apk
 __pycache__/
+assets/audio/raw/salamander/

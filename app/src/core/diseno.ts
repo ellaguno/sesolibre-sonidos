@@ -15,7 +15,7 @@ export const GRUPOS_DE_FONDO: { titulo: string; fondos: (typeof FONDOS)[number][
 ];
 export const COLCHONES = ['ninguno', 'sintetico', 'cuerdas', 'cello', 'violin', 'flauta', 'corno', 'trombones', 'cuenco'] as const;
 export const MODOS = ['re_pentatonico', 'menor', 'quintas'] as const;
-export const INSTRUMENTOS = ['ninguno', 'arpa', 'vibrafono', 'marimba', 'flauta', 'fagot', 'corno', 'trompeta', 'campanas', 'armonicos', 'cuenco'] as const;
+export const INSTRUMENTOS = ['ninguno', 'arpa', 'vibrafono', 'marimba', 'flauta', 'fagot', 'corno', 'trompeta', 'campanas', 'armonicos', 'cuenco', 'piano'] as const;
 export const FRECUENCIAS = ['ninguno', 'tono', 'binaural', 'isocronico', 'serie'] as const;
 export const EVENTOS = ['ninguno', 'carillon', 'platillo', 'gong', 'cuenco'] as const;
 /** Partes del sonido con volumen propio en el diseñador. */

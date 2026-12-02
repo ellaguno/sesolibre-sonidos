@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "calmar.piano-agua",
+  "sala": "comprobado",
+  "situacion": "calmar",
+  "nombre": {
+    "es": "Piano y agua",
+    "en": "Piano and water"
+  },
+  "descripcion": {
+    "es": "Notas sueltas de piano, lentas y con mucha sala, sobre agua que corre y un fondo grave muy suave. Sin pulsos.",
+    "en": "Stray piano notes, slow and in a large room, over running water and a very soft low bed. No pulses."
+  },
+  "ciencia": {
+    "es": "Escuchar música lenta y sonidos de agua baja la activación tras un momento de estrés más rápido que el silencio o el ruido urbano (ensayos pequeños, efectos pequeños a medianos). La música lenta probablemente mejora la calidad del sueño (Cochrane 2022).",
+    "en": "Listening to slow music and water sounds lowers arousal after a stressful moment faster than silence or city noise (small trials, small to medium effects). Slow music probably improves sleep quality (Cochrane 2022)."
+  },
+  "fuentes": [
+    "https://www.cochrane.org/CD010459/SLEEP_music-for-insomnia-adults"
+  ],
+  "duracion_s": 900,
+  "fade_in_s": 8,
+  "fade_out_s": 40,
+  "semilla": 31,
+  "techo_db": -14,
+  "advertencias": [],
+  "espacio": {
+    "rt60_s": 6,
+    "amortiguacion_hz": 3500
+  },
+  "capas": [
+    {
+      "tipo": "ambiente",
+      "ambiente": "hidrofono",
+      "paso_bajo_hz": 3000,
+      "nivel_db": -24
+    },
+    {
+      "tipo": "ruido",
+      "color": "marron",
+      "nivel_db": -18
+    },
+    {
+      "tipo": "instrumento",
+      "instrumento": "piano",
+      "modo": "re_pentatonico",
+      "ciclo_s": 200,
+      "notas_por_minuto": 5,
+      "octavas": [
+        1,
+        2
+      ],
+      "nivel_db": -15,
+      "reverb": 0.8,
+      "desde_s": 12,
+      "transicion_s": 8
+    }
+  ]
+}

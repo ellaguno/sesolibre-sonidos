@@ -1,2 +1,2 @@
-es: Nuevo: cuencos tibetanos. Un sonido para meditar, y el cuenco como instrumento, colchón y golpe espaciado en el diseñador. Además, las copias de «Usar como base» se pueden retocar capa por capa.
-en: New: singing bowls. A sound for meditation, plus the bowl as instrument, pad and spaced strike in the designer. Also, “Use as a base” copies can be edited layer by layer.
+es: Nuevo: piano y cuencos tibetanos. Dos sonidos nuevos («Piano y agua» y «Cuencos tibetanos») y ambos como instrumentos en el diseñador. Además, las copias de «Usar como base» se pueden retocar capa por capa.
+en: New: piano and singing bowls. Two new sounds (“Piano and water” and “Singing bowls”), both also available as instruments in the designer. Also, “Use as a base” copies can be edited layer by layer.

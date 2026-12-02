@@ -47,6 +47,9 @@ CUENCO = ("cuencos/662489__the_sample_workshop__sing-bowl-zing.flac", 0.5, 16.0,
 # Cuenco frotado que crece y se apaga solo (BigSoundBank 1109, CC0): entero, como golpe espaciado.
 # …y un cuenco grande golpeado con mazo (Garuda1982, freesound 116315, CC0). (archivo, segundos)
 CUENCOS_SUELTOS = [("cuencos/bigsoundbank-1109-tibetan-bowl-singing.wav", 38.5), ("cuencos/116315__garuda1982__big-singing-bowl.wav", 32)]
+# Piano (Salamander Grand Piano V3, Alexander Holm, CC-BY 3.0): una sola intensidad suave (la 4
+# de 16), por terceras menores de Do2 a Do7. El crudo no se versiona: se baja aquí.
+PIANO = ["C2", "D#2", "F#2", "A2", "C3", "D#3", "F#3", "A3", "C4", "D#4", "F#4", "A4", "C5", "D#5", "F#5", "A5", "C6", "D#6", "F#6", "A6", "C7"]
 
 
 def midi(nombre):
@@ -117,3 +120,20 @@ for i, (f, dura) in enumerate(CUENCOS_SUELTOS, 1):
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", f"volume={-3.0 - pico:.2f}dB,areverse,afade=t=in:d=2,areverse", "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
 print(f"events/singing_bowl: {len(CUENCOS_SUELTOS)}")
+
+for nombre in PIANO:
+    carpeta = os.path.join(AUDIO, "raw", "salamander")
+    os.makedirs(carpeta, exist_ok=True)
+    crudo = os.path.join(carpeta, f"{nombre}v4.flac")
+    if not os.path.exists(crudo):
+        url = "https://raw.githubusercontent.com/sfzinstruments/SalamanderGrandPiano/master/Samples/" + f"{nombre}v4.flac".replace("#", "%23")
+        subprocess.run(["curl", "-sS", "-L", "-f", "-m", "300", "-o", crudo, url], check=True)
+    # El piano decae: se nivela por pico (-4 dB), no por RMS. 11,5 s cubren lo que el núcleo deja sonar.
+    recorte = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.003"
+    corte = ["-t", "11.5", "-i", crudo]
+    _, pico = medir([*corte, "-af", recorte])
+    salida = os.path.join(AUDIO, "instruments", "piano", f"{midi('_' + nombre + '_')}.ogg")
+    os.makedirs(os.path.dirname(salida), exist_ok=True)
+    filtro = f"{recorte},volume={-4.0 - pico:.2f}dB,areverse,afade=t=in:d=0.5,areverse"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", filtro, "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
+print(f"piano: {len(PIANO)} notas")
