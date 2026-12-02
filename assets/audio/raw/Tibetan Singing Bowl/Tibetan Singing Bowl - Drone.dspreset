@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler>
+  <ui bgImage="Resources/Tibetan Singing Bowl Drone.png" width="812" height="347" bgColor="FF000000">
+      
+    <tab name="main">
+    
+      	<labeled-knob x="75" y="80" label="volume (cc11)" type="float" minValue="0.0" maxValue="1" value="1" textColor="FFFFFFFF"
+      	textSize="16" width="120" height="120" trackForegroundColor="FF0AC1E5" trackBackgroundColor="80808080">
+        <binding type="amp" level="instrument" position="0" parameter="AMP_VOLUME"/>
+		</labeled-knob>
+
+<labeled-knob x="211" y="80" label="tone (MW)" type="float" minValue="60" maxValue="4000" value="4000" textColor="FFFFFFFF"
+      	textSize="16" width="120" height="120" trackForegroundColor="FF0AC1E5" trackBackgroundColor="80808080">
+        <binding type="effect" level="instrument" position="0" parameter="FX_FILTER_FREQUENCY"/>
+		</labeled-knob>
+
+
+<labeled-knob x="346" y="80" label="reverb" type="float" minValue="0.0" maxValue="1" value="0.0" textColor="FFFFFFFF"
+		textSize="16" width="120" height="120" trackForegroundColor="FF0AC1E5" trackBackgroundColor="80808080">
+        <binding type="effect" level="instrument" position="1" parameter="FX_REVERB_WET_LEVEL"/>
+		</labeled-knob>
+
+
+    
+<labeled-knob x="481" y="80" label="attack" type="float" minValue="0.0" maxValue="4.0" value="0.3" textColor="FFFFFFFF"
+		textSize="16" width="120" height="120" trackForegroundColor="FF0AC1E5" trackBackgroundColor="80808080">
+        <binding type="amp" level="instrument" position="2" parameter="ENV_ATTACK" />
+		</labeled-knob>       
+		
+      		
+		<labeled-knob x="617" y="80" label="release" type="float" minValue="0.0" maxValue="15" value="10" textColor="FFFFFFFF"
+		textSize="16" width="120" height="120" trackForegroundColor="FF0AC1E5" trackBackgroundColor="80808080">
+        <binding type="amp" level="instrument" position="2" parameter="ENV_RELEASE" />
+		</labeled-knob>
+      
+    </tab>
+  </ui>
+  <groups volume="0dB">
+    
+<group name="Singing Bowl" volume="6dB">
+
+<sample path="Samples/Singing Bowl Drone.wav" start="0" end="900000" 
+	loNote="60" hiNote="96" rootNote="72" tuning="0" volume="0dB" pan="0"
+loopEnabled="true" loopCrossfade="3000" loopStart="300207" loopEnd="725000"/>
+	
+
+
+</group>
+
+     </groups>
+     
+    <midi>
+    <cc number="11">
+      <binding level="ui" type="labeled_knob" position="0" parameter="value" translation="linear" translationTable="0,200;30,355;60,850;90,4950;128,22000"   translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="1">
+      <binding level="ui" type="labeled_knob" position="1" parameter="value" translation="table" translationTable="0,200;30,355;60,850;90,4950;128,22000"   translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+  </midi>
+  <effects>
+    <effect type="lowpass_4pl" frequency="4000.0"/>
+    <effect type="reverb" wetLevel="0" roomSize="0.85" damping="0.2"/>
+    
+  </effects>
+
+</DecentSampler>
+
