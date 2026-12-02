@@ -13,11 +13,11 @@ export const GRUPOS_DE_FONDO: { titulo: string; fondos: (typeof FONDOS)[number][
   { titulo: 'd.fondo.lienzo', fondos: ['lienzo_abismo', 'lienzo_caribe'] },
   { titulo: 'd.fondo.ruido', fondos: ['rosa', 'marron', 'aves'] },
 ];
-export const COLCHONES = ['ninguno', 'sintetico', 'cuerdas', 'cello', 'violin', 'flauta', 'corno', 'trombones'] as const;
+export const COLCHONES = ['ninguno', 'sintetico', 'cuerdas', 'cello', 'violin', 'flauta', 'corno', 'trombones', 'cuenco'] as const;
 export const MODOS = ['re_pentatonico', 'menor', 'quintas'] as const;
-export const INSTRUMENTOS = ['ninguno', 'arpa', 'vibrafono', 'marimba', 'flauta', 'fagot', 'corno', 'trompeta', 'campanas', 'armonicos'] as const;
+export const INSTRUMENTOS = ['ninguno', 'arpa', 'vibrafono', 'marimba', 'flauta', 'fagot', 'corno', 'trompeta', 'campanas', 'armonicos', 'cuenco'] as const;
 export const FRECUENCIAS = ['ninguno', 'tono', 'binaural', 'isocronico', 'serie'] as const;
-export const EVENTOS = ['ninguno', 'carillon', 'platillo', 'gong'] as const;
+export const EVENTOS = ['ninguno', 'carillon', 'platillo', 'gong', 'cuenco'] as const;
 /** Partes del sonido con volumen propio en el diseñador. */
 export const PARTES = ['fondo', 'colchon', 'instrumento', 'frecuencia', 'evento', 'respiracion'] as const;
 export type Parte = (typeof PARTES)[number];
@@ -136,7 +136,7 @@ export function construir(d: Diseno, id = `propio.${Date.now().toString(36)}`): 
       ...armonia,
       notas_por_minuto: DENSIDADES[d.densidad],
       octavas: ['corno', 'fagot'].includes(d.instrumento) ? [0, 1] : ['flauta', 'armonicos', 'campanas'].includes(d.instrumento) ? [2, 2] : [1, 2],
-      nivel_db: ['flauta', 'armonicos', 'corno', 'trompeta'].includes(d.instrumento) ? -29 : d.instrumento === 'campanas' ? -27 : -23,
+      nivel_db: ['flauta', 'armonicos', 'corno', 'trompeta', 'cuenco'].includes(d.instrumento) ? -29 : d.instrumento === 'campanas' ? -27 : -23,
       reverb: 0.7,
       desde_s: 10,
     });
@@ -161,7 +161,7 @@ export function construir(d: Diseno, id = `propio.${Date.now().toString(36)}`): 
     capas.push({ tipo: 'serie', base_hz: base, armonicos: armonicosAudibles(base), nivel_db: -28 });
   }
   if (d.evento && d.evento !== 'ninguno') {
-    capas.push({ tipo: 'eventos', evento: d.evento, cada_s: d.evento === 'gong' ? 120 : 60, nivel_db: d.evento === 'gong' ? -30 : -27, reverb: 0.8, desde_s: 5 });
+    capas.push({ tipo: 'eventos', evento: d.evento, cada_s: d.evento === 'gong' || d.evento === 'cuenco' ? 120 : 60, nivel_db: d.evento === 'gong' ? -30 : -27, reverb: 0.8, desde_s: 5 });
   }
   if (d.respiracion) {
     capas.push({ tipo: 'respiracion', inhalar_s: 4, exhalar_s: 6, hz: 196, nivel_db: -17, transicion_s: 2 });

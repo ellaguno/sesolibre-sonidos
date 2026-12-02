@@ -25,3 +25,4 @@ app/plugin/.swiftpm/
 app/*.aab
 app/*.mapping.txt
 app/sesonidos-*-debug.apk
+__pycache__/

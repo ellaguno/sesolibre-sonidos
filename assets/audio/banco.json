@@ -124,6 +124,32 @@
     "76": "instruments/tubular_bells/76.ogg"
    }
   },
+  "cuenco": {
+   "sostenido": true,
+   "notas": {
+    "36": "instruments/singing_bowl/36.ogg",
+    "39": "instruments/singing_bowl/39.ogg",
+    "42": "instruments/singing_bowl/42.ogg",
+    "45": "instruments/singing_bowl/45.ogg",
+    "48": "instruments/singing_bowl/48.ogg",
+    "51": "instruments/singing_bowl/51.ogg",
+    "54": "instruments/singing_bowl/54.ogg",
+    "57": "instruments/singing_bowl/57.ogg",
+    "60": "instruments/singing_bowl/60.ogg",
+    "63": "instruments/singing_bowl/63.ogg",
+    "66": "instruments/singing_bowl/66.ogg",
+    "69": "instruments/singing_bowl/69.ogg",
+    "72": "instruments/singing_bowl/72.ogg",
+    "75": "instruments/singing_bowl/75.ogg",
+    "78": "instruments/singing_bowl/78.ogg",
+    "81": "instruments/singing_bowl/81.ogg",
+    "84": "instruments/singing_bowl/84.ogg",
+    "87": "instruments/singing_bowl/87.ogg",
+    "90": "instruments/singing_bowl/90.ogg",
+    "93": "instruments/singing_bowl/93.ogg",
+    "96": "instruments/singing_bowl/96.ogg"
+   }
+  },
   "cello": {
    "sostenido": true,
    "notas": {
@@ -230,6 +256,9 @@
   ],
   "carillon": [
    "events/windchimes/1.ogg"
+  ],
+  "cuenco": [
+   "events/singing_bowl/1.ogg"
   ]
  }
 }

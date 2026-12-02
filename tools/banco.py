@@ -32,6 +32,7 @@ instrumentos = {
     "trombones": {"sostenido": True, "notas": notas("trombone_sus")},
     "fagot": {"sostenido": False, "notas": notas("bassoon")},
     "campanas": {"sostenido": False, "notas": notas("tubular_bells")},
+    "cuenco": {"sostenido": True, "notas": notas("singing_bowl")},
     "cello": {"sostenido": True, "notas": notas("cello_sus")},
     "viola": {"sostenido": True, "notas": notas("viola_sus")},
     "violin": {"sostenido": True, "notas": notas("violin_sus")},
@@ -70,7 +71,7 @@ def eventos(carpeta):
 # Música ya compuesta: una sola copia, o se pisaría a sí misma.
 unicos = ["lienzo_abismo", "lienzo_caribe"]
 
-golpes = {"gong": eventos("gong"), "platillo": eventos("bowed_cymbal"), "carillon": eventos("windchimes")}
+golpes = {"gong": eventos("gong"), "platillo": eventos("bowed_cymbal"), "carillon": eventos("windchimes"), "cuenco": eventos("singing_bowl")}
 with open(os.path.join(AUDIO, "banco.json"), "w", encoding="utf-8") as f:
     json.dump({"version": 1, "instrumentos": instrumentos, "ambientes": ambientes, "ambientes_fieles": fieles, "ambientes_unicos": unicos, "eventos": golpes}, f, ensure_ascii=False, indent=1)
     f.write("\n")

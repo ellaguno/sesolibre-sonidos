@@ -161,6 +161,7 @@ const DIC = {
   'o.carillon': { es: 'Carillón de viento', en: 'Wind chimes' },
   'o.platillo': { es: 'Platillo frotado', en: 'Bowed cymbal' },
   'o.gong': { es: 'Gong', en: 'Gong' },
+  'o.cuenco': { es: 'Cuenco tibetano', en: 'Singing bowl' },
   'o.mirlo': { es: 'Mirlo', en: 'Blackbird' },
   'o.verderon': { es: 'Verderón', en: 'Greenfinch' },
   'o.mosquitero': { es: 'Mosquitero musical', en: 'Willow warbler' },

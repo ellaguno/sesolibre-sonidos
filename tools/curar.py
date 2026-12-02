@@ -41,6 +41,11 @@ EVENTOS = {
     "bowed_cymbal": ["susCymb1_bow_16", "susCymb1_bow_5", "susCymb2_bowed_3", "susCymb2_bowed_5"],
     "windchimes": ["windchimes_asc1"],
 }
+# Cuenco tibetano (The Sample Workshop, freesound 662489, CC-BY 4.0): un solo archivo con una
+# nota sostenida de 15 s cada 16 s, por terceras menores. Se usan de Do2 (36) a Do7 (96).
+CUENCO = ("cuencos/662489__the_sample_workshop__sing-bowl-zing.flac", 0.5, 16.0, {9 + i: 36 + 3 * i for i in range(21)})
+# Cuenco frotado que crece y se apaga solo (BigSoundBank 1109, CC0): entero, como golpe espaciado.
+CUENCO_FROTADO = "cuencos/bigsoundbank-1109-tibetan-bowl-singing.wav"
 
 
 def midi(nombre):
@@ -92,3 +97,21 @@ for carpeta, archivos in EVENTOS.items():
         filtro = f"volume={-3.0 - pico:.2f}dB,areverse,afade=t=in:d=0.3,areverse"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", filtro, "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
     print(f"events/{carpeta}: {len(archivos)}")
+
+f, inicio, paso, notas = CUENCO
+for k, nota in notas.items():
+    corte = ["-ss", f"{inicio + paso * k:.3f}", "-t", "12", "-i", os.path.join(AUDIO, "raw", f)]
+    media, pico = medir(corte)
+    ganancia = min(-20.0 - media, -1.0 - pico)
+    salida = os.path.join(AUDIO, "instruments", "singing_bowl", f"{nota}.ogg")
+    os.makedirs(os.path.dirname(salida), exist_ok=True)
+    filtro = f"volume={ganancia:.2f}dB,afade=t=in:d=0.02,areverse,afade=t=in:d=1.5,areverse"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", filtro, "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
+print(f"singing_bowl: {len(notas)} notas {sorted(notas.values())}")
+
+corte = ["-t", "38.5", "-i", os.path.join(AUDIO, "raw", CUENCO_FROTADO)]
+_, pico = medir(corte)
+salida = os.path.join(AUDIO, "events", "singing_bowl", "1.ogg")
+os.makedirs(os.path.dirname(salida), exist_ok=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", f"volume={-3.0 - pico:.2f}dB,areverse,afade=t=in:d=2,areverse", "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
+print("events/singing_bowl: 1")

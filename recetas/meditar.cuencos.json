@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "fade_in_s": 10,
+  "techo_db": -14,
+  "fuentes": [],
+  "id": "meditar.cuencos",
+  "sala": "comprobado",
+  "situacion": "meditar",
+  "nombre": {
+    "es": "Cuencos tibetanos",
+    "en": "Singing bowls"
+  },
+  "descripcion": {
+    "es": "Cuencos que suenan largo y se relevan despacio, con alguna nota suelta y, muy de vez en cuando, un cuenco frotado que crece y se apaga solo. Sin pulsos. Veinte minutos.",
+    "en": "Bowls that ring long and hand over slowly, with a stray note now and then and, once in a long while, a rubbed bowl that swells and fades on its own. No pulses. Twenty minutes."
+  },
+  "ciencia": {
+    "es": "Es música lenta: baja la activación y acompaña la atención sin pedirla (ensayos pequeños, efectos pequeños a medianos). Lo que se dice de la «vibración» de los cuencos no está demostrado; aquí están porque suenan bien.",
+    "en": "It is slow music: it lowers arousal and accompanies attention without demanding it (small trials, small to medium effects). Claims about the bowls' “vibration” are unproven; they are here because they sound good."
+  },
+  "duracion_s": 1200,
+  "fade_out_s": 40,
+  "semilla": 23,
+  "advertencias": [],
+  "espacio": {
+    "rt60_s": 7,
+    "amortiguacion_hz": 4000
+  },
+  "capas": [
+    {
+      "tipo": "colchon",
+      "modo": "quintas",
+      "timbre": "cuenco",
+      "nivel_db": -19,
+      "ciclo_s": 300,
+      "voces": 3,
+      "reverb": 0.7
+    },
+    {
+      "tipo": "instrumento",
+      "instrumento": "cuenco",
+      "modo": "quintas",
+      "ciclo_s": 300,
+      "notas_por_minuto": 2,
+      "octavas": [1, 2],
+      "nivel_db": -24,
+      "reverb": 0.9,
+      "desde_s": 15
+    },
+    {
+      "tipo": "eventos",
+      "evento": "cuenco",
+      "cada_s": 150,
+      "nivel_db": -25,
+      "reverb": 0.8,
+      "desde_s": 40
+    }
+  ]
+}

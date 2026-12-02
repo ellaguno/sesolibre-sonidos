@@ -152,6 +152,26 @@ license = "CC-BY-4.0"
 notes = "New Zealand Bellbird (Anthornis melanura), Nueva Zelanda"
 modified = "recorte, paso alto, nivel, 48 kHz estéreo, Ogg Vorbis q4 (tools/curar.py). El crudo no se versiona."
 
+[[asset]]
+id = "freesound-662489"
+path = "audio/instruments/singing_bowl/*.ogg"
+kind = "instrument"
+author = "Tom McLaughlin / The Sample Workshop"
+source = "https://freesound.org/people/The_Sample_Workshop/sounds/662489/"
+license = "CC-BY-4.0"
+notes = "Cuenco tibetano sostenido, multimuestra por terceras menores; se usan 21 notas (MIDI 36 a 96)."
+modified = "troceado por nota, 12 s, nivel, fundidos, 48 kHz estéreo, Ogg Vorbis q5 (tools/curar.py). El crudo AIFF se guardó como FLAC."
+
+[[asset]]
+id = "bigsoundbank-1109"
+path = "audio/events/singing_bowl/1.ogg"
+kind = "event"
+author = "Joseph Sardin / BigSoundBank.com"
+source = "https://bigsoundbank.com/tibetan-bowl-singing-s1109.html"
+license = "CC0-1.0"
+notes = "Cuenco tibetano frotado con baqueta: crece y se apaga solo."
+modified = "recorte del silencio final, nivel, fundido, 48 kHz estéreo, Ogg Vorbis q5 (tools/curar.py)"
+
 # ------------------------------------------------------------- obras de Lienzo
 
 [[asset]]

@@ -1,2 +1,2 @@
-es: Ahora las copias hechas con «Usar como base» se pueden retocar capa por capa: volumen, frecuencia, timbre, instrumento, reverberación, y añadir o quitar capas.
-en: Copies made with “Use as a base” can now be edited layer by layer: volume, frequency, timbre, instrument, reverb, and adding or removing layers.
+es: Nuevo: cuencos tibetanos. Un sonido para meditar, y el cuenco como instrumento, colchón y golpe espaciado en el diseñador. Además, las copias de «Usar como base» se pueden retocar capa por capa.
+en: New: singing bowls. A sound for meditation, plus the bowl as instrument, pad and spaced strike in the designer. Also, “Use as a base” copies can be edited layer by layer.
