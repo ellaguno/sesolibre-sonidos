@@ -78,8 +78,25 @@ def main() -> None:
         'type': 'ageRatingDeclarations', 'id': edad['id'], 'attributes': attrs}})
     print('✓ Clasificación por edad')
 
-    version = next(v for v in llamar('GET', f'/v1/apps/{app}/appStoreVersions')['data']
-                   if v['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED'))
+    EDITABLES = ('PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY')
+    PUBLICADAS = ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION', 'REPLACED_WITH_NEW_VERSION', 'REMOVED_FROM_SALE',
+                  'DEVELOPER_REMOVED_FROM_SALE')
+    versiones = llamar('GET', f'/v1/apps/{app}/appStoreVersions')['data']
+    estados = ', '.join(f"{v['attributes']['versionString']} ({v['attributes']['appStoreState']})" for v in versiones)
+    print('  Versiones en App Store Connect:', estados or 'ninguna')
+    version = next((v for v in versiones if v['attributes']['appStoreState'] in EDITABLES), None)
+    if version is None:
+        en_curso = [v for v in versiones if v['attributes']['appStoreState'] not in PUBLICADAS]
+        if en_curso:
+            a = en_curso[0]['attributes']
+            sys.exit(f"✗ La versión {a['versionString']} está en {a['appStoreState']} y no se puede editar ahora. "
+                     'Espera a que Apple termine la revisión o retírala de la revisión en App Store Connect '
+                     '(«Eliminar este envío de la revisión») y vuelve a correr esto.')
+        # Todo lo que hay ya está publicado: se abre una versión nueva.
+        version = llamar('POST', '/v1/appStoreVersions', {'data': {'type': 'appStoreVersions',
+                         'attributes': {'platform': 'IOS', 'versionString': f['version']},
+                         'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})['data']
+        print(f'✓ Versión nueva {f["version"]} creada')
     llamar('PATCH', f'/v1/appStoreVersions/{version["id"]}', {'data': {'type': 'appStoreVersions', 'id': version['id'],
            'attributes': {'versionString': f['version'], 'copyright': f['copyright']}}})
     print(f'✓ Versión {f["version"]}')
