@@ -172,6 +172,16 @@ license = "CC0-1.0"
 notes = "Cuenco tibetano frotado con baqueta: crece y se apaga solo."
 modified = "recorte del silencio final, nivel, fundido, 48 kHz estéreo, Ogg Vorbis q5 (tools/curar.py)"
 
+[[asset]]
+id = "freesound-116315"
+path = "audio/events/singing_bowl/2.ogg"
+kind = "event"
+author = "Garuda1982"
+source = "https://freesound.org/people/Garuda1982/sounds/116315/"
+license = "CC0-1.0"
+notes = "Cuenco grande golpeado con mazo, con toda su cola."
+modified = "recorte a 32 s, nivel, fundido, 48 kHz estéreo, Ogg Vorbis q5 (tools/curar.py)"
+
 # ------------------------------------------------------------- obras de Lienzo
 
 [[asset]]

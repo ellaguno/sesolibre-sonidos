@@ -45,7 +45,8 @@ EVENTOS = {
 # nota sostenida de 15 s cada 16 s, por terceras menores. Se usan de Do2 (36) a Do7 (96).
 CUENCO = ("cuencos/662489__the_sample_workshop__sing-bowl-zing.flac", 0.5, 16.0, {9 + i: 36 + 3 * i for i in range(21)})
 # Cuenco frotado que crece y se apaga solo (BigSoundBank 1109, CC0): entero, como golpe espaciado.
-CUENCO_FROTADO = "cuencos/bigsoundbank-1109-tibetan-bowl-singing.wav"
+# …y un cuenco grande golpeado con mazo (Garuda1982, freesound 116315, CC0). (archivo, segundos)
+CUENCOS_SUELTOS = [("cuencos/bigsoundbank-1109-tibetan-bowl-singing.wav", 38.5), ("cuencos/116315__garuda1982__big-singing-bowl.wav", 32)]
 
 
 def midi(nombre):
@@ -109,9 +110,10 @@ for k, nota in notas.items():
     subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", filtro, "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
 print(f"singing_bowl: {len(notas)} notas {sorted(notas.values())}")
 
-corte = ["-t", "38.5", "-i", os.path.join(AUDIO, "raw", CUENCO_FROTADO)]
-_, pico = medir(corte)
-salida = os.path.join(AUDIO, "events", "singing_bowl", "1.ogg")
-os.makedirs(os.path.dirname(salida), exist_ok=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", f"volume={-3.0 - pico:.2f}dB,areverse,afade=t=in:d=2,areverse", "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
-print("events/singing_bowl: 1")
+for i, (f, dura) in enumerate(CUENCOS_SUELTOS, 1):
+    corte = ["-t", str(dura), "-i", os.path.join(AUDIO, "raw", f)]
+    _, pico = medir(corte)
+    salida = os.path.join(AUDIO, "events", "singing_bowl", f"{i}.ogg")
+    os.makedirs(os.path.dirname(salida), exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *corte, "-af", f"volume={-3.0 - pico:.2f}dB,areverse,afade=t=in:d=2,areverse", "-ar", "48000", "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", salida], check=True)
+print(f"events/singing_bowl: {len(CUENCOS_SUELTOS)}")

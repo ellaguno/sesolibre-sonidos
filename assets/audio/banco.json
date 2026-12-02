@@ -258,7 +258,8 @@
    "events/windchimes/1.ogg"
   ],
   "cuenco": [
-   "events/singing_bowl/1.ogg"
+   "events/singing_bowl/1.ogg",
+   "events/singing_bowl/2.ogg"
   ]
  }
 }

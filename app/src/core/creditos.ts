@@ -19,5 +19,6 @@ export const CREDITOS: { que: string; quien: string; licencia: string; url: stri
   { que: 'Ship creaking (en las obras de Lienzo)', quien: 'designerschoice (Nicholas Judy, TDC)', licencia: 'CC BY 4.0', url: 'https://freesound.org/s/818587/' },
   { que: 'Sing bowl zing (cuenco tibetano, instrumento)', quien: 'Tom McLaughlin / The Sample Workshop', licencia: 'CC BY 4.0', url: 'https://freesound.org/s/662489/' },
   { que: 'Tibetan bowl singing (cuenco frotado)', quien: 'Joseph Sardin / BigSoundBank.com', licencia: 'CC0', url: 'https://bigsoundbank.com/tibetan-bowl-singing-s1109.html' },
+  { que: 'Big singing bowl (cuenco golpeado)', quien: 'Garuda1982', licencia: 'CC0', url: 'https://freesound.org/s/116315/' },
   { que: 'Tipografía Quicksand', quien: 'The Quicksand Project Authors', licencia: 'OFL 1.1', url: 'https://github.com/andrew-paglinawan/QuicksandFamily' },
 ];
